@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bingo: Química do Cheiro</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @media print {
+            body {
+                background-color: white;
+                color: black;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-page {
+                page-break-after: always;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-around;
+                height: 100vh;
+                padding: 10px;
+                box-sizing: border-box;
+            }
+            .cartela {
+                border: 3px solid #000 !important;
+                box-shadow: none !important;
+                page-break-inside: avoid;
+                margin-bottom: 20px;
+            }
+            .cartela-grid div {
+                border: 1px solid #000 !important;
+                color: #000 !important;
+                font-size: 11px !important;
+            }
+            .cartela-header {
+                background-color: #f3f4f6 !important;
+                color: #000 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+
+    <!-- Cabeçalho (Não sai na impressão) -->
+    <header class="no-print bg-gradient-to-r from-emerald-600 to-teal-700 text-white shadow-md p-6">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-white/20 p-3 rounded-full">
+                    <i class="fa-solid fa-flask text-3xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight">Bingo: Química do Cheiro</h1>
+                    <p class="text-teal-100 text-sm">Aprenda sobre moléculas aromáticas, óleos essenciais e olfação jogando!</p>
+                </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <button onclick="window.print()" class="bg-white hover:bg-teal-50 text-teal-800 font-bold px-4 py-2 rounded-lg shadow transition flex items-center gap-2">
+                    <i class="fa-solid fa-print"></i> Imprimir 35 Cartelas
+                </button>
+                <a href="#sorteador" class="bg-teal-900/40 hover:bg-teal-900/60 text-white font-medium px-4 py-2 rounded-lg transition border border-teal-500/30 flex items-center gap-2">
+                    <i class="fa-solid fa-play"></i> Painel do Sorteio
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-grow max-w-7xl w-full mx-auto p-4 md:p-6 space-y-8">
+        
+        <!-- Bloco Informativo / Regras (No-print) -->
+        <section class="no-print bg-white rounded-2xl p-6 shadow-sm border border-slate-100 grid md:grid-cols-3 gap-6">
+            <div class="space-y-2">
+                <h3 class="font-bold text-lg text-emerald-800 flex items-center gap-2">
+                    <i class="fa-solid fa-circle-info"></i> O que é este Bingo?
+                </h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Um jogo didático com <strong>35 cartelas exclusivas prontas para impressão</strong> baseadas na química dos aromas. Cada cartela possui 24 termos aleatórios de uma lista de 40 conceitos e substâncias químicas.
+                </p>
+            </div>
+            <div class="space-y-2">
+                <h3 class="font-bold text-lg text-emerald-800 flex items-center gap-2">
+                    <i class="fa-solid fa-scroll"></i> Como Jogar
+                </h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    O mediador pode sortear as moléculas usando o nosso <strong>Painel de Sorteio</strong> (abaixo). Para tornar o jogo mais educativo, o mediador pode ler a <em>dica/descrição do cheiro</em> para que os alunos descubram qual é a molécula correspondente em suas cartelas!
+                </p>
+            </div>
+            <div class="space-y-2">
+                <h3 class="font-bold text-lg text-emerald-800 flex items-center gap-2">
+                    <i class="fa-solid fa-印"></i> Instruções de Impressão
+                </h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Clique no botão <strong>Imprimir</strong> acima. Nas configurações de impressão do seu navegador, escolha salvar como PDF ou imprimir. Ative a opção de <strong>Gráficos de segundo plano (Background Graphics)</strong> para manter o design colorido das cartelas!
+                </p>
+            </div>
+        </section>
+
+        <!-- Sorteador de Termos (No-print) -->
+        <section id="sorteador" class="no-print bg-slate-900 text-white rounded-2xl p-6 shadow-xl space-y-6">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                <div class="flex items-center gap-3">
+                    <span class="bg-emerald-500 text-slate-950 p-2 rounded-lg font-black"><i class="fa-solid fa-dice"></i></span>
+                    <div>
+                        <h2 class="text-xl font-bold">Painel do Sorteador (Globo Virtual)</h2>
+                        <p class="text-xs text-slate-400">Use esta ferramenta para cantar as pedras do bingo de forma interativa!</p>
+                    </div>
+                </div>
+                <div class="flex gap-2">
+                    <button id="btn-sortear" onclick="sortearTermo()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-5 py-2.5 rounded-lg shadow-lg shadow-emerald-500/20 transition flex items-center gap-2">
+                        <i class="fa-solid fa-bullhorn animate-bounce"></i> Sortear Termo!
+                    </button>
+                    <button onclick="resetarSorteio()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium px-4 py-2 rounded-lg transition text-sm">
+                        Reiniciar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Display do Sorteado -->
+            <div class="grid md:grid-cols-3 gap-6 items-center">
+                <div class="bg-slate-800/50 border border-slate-800 rounded-xl p-6 text-center space-y-2 min-h-[180px] flex flex-col justify-center items-center">
+                    <span class="text-xs text-slate-400 uppercase tracking-widest font-semibold">Último Termo Sorteado</span>
+                    <div id="termo-atual" class="text-3xl font-black text-emerald-400 tracking-tight">- - -</div>
+                    <div id="dica-atual" class="text-sm text-slate-300 italic max-w-xs mt-2">Clique em "Sortear Termo" para começar!</div>
+                </div>
+
+                <div class="md:col-span-2 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Histórico de Sorteados (<span id="count-sorteados">0</span>/40)</span>
+                    </div>
+                    <div id="historico-tags" class="flex flex-wrap gap-2 max-h-[130px] overflow-y-auto p-2 bg-slate-950/50 rounded-lg border border-slate-800">
+                        <span class="text-slate-500 text-xs italic">Nenhum termo sorteado ainda.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabela rápida de Referência dos Termos -->
+            <details class="bg-slate-800/40 rounded-lg p-3 border border-slate-800 text-xs">
+                <summary class="cursor-pointer font-semibold text-slate-300 hover:text-white flex items-center gap-2">
+                    <i class="fa-solid fa-list-check"></i> Ver Tabela de Respostas e Dicas de Cheiro
+                </summary>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-3 mt-4 pt-3 border-t border-slate-800 max-h-[300px] overflow-y-auto">
+                    <!-- Gerado via Javascript para evitar repetições manuais -->
+                    <div id="lista-referencia" class="contents"></div>
+                </div>
+            </details>
+        </section>
+
+        <!-- Seção das Cartelas Geradas -->
+        <section class="space-y-6">
+            <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900">Folhas de Cartelas (Prontas para Impressão)</h2>
+                    <p class="text-slate-500 text-sm">Cada folha A4 abaixo contém 2 cartelas distintas para fácil recorte.</p>
+                </div>
+                <div class="bg-slate-100 p-1.5 rounded-lg inline-flex items-center text-xs text-slate-600 gap-2 font-medium">
+                    <span class="bg-white text-emerald-700 px-2.5 py-1 rounded shadow-sm font-bold">Total: 35 Cartelas</span>
+                    <span>18 Páginas A4</span>
+                </div>
+            </div>
+
+            <!-- Container das páginas de impressão -->
+            <div id="container-cartelas" class="space-y-12">
+                <!-- Injetado por JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="no-print bg-slate-900 text-slate-400 py-8 border-t border-slate-800 mt-12 text-center text-sm">
+        <div class="max-w-6xl mx-auto px-4 space-y-2">
+            <p class="font-semibold text-slate-300">Desenvolvido com fins pedagógicos para o ensino de Química Orgânica e Sensorial.</p>
+            <p>© 2026 - Bingo Químico do Cheiro. Sinta a Ciência no Ar!</p>
+        </div>
+    </footer>
+
+    <!-- Dados do Jogo & Gerador Lógico -->
+    <script>
+        // Lista de 40 termos com as dicas (Química do Cheiro)
+        const termosBingo = [
+            { termo: "Mentol", dica: "Aroma refrescante de hortelã-pimenta. Usado em chicletes e cremes dentais." },
+            { termo: "Vanilina", dica: "O clássico aroma de baunilha. Muito usado na confeitaria." },
+            { termo: "Acetato de Isoamila", dica: "Éster com forte cheiro artificial de banana." },
+            { termo: "Limoneno", dica: "Hidrocarboneto cíclico que dá o aroma cítrico de casca de limão e laranja." },
+            { termo: "Cinamoaldeído", dica: "Aldeído responsável pelo cheiro característico da canela." },
+            { termo: "Eugenol", dica: "Molécula abundante no cravo-da-índia, com propriedades anestésicas." },
+            { termo: "Linalol", dica: "Álcool terpênico que proporciona o cheiro relaxante da lavanda." },
+            { termo: "Benzaldeído", dica: "Tem o clássico aroma de amêndoas amargas." },
+            { termo: "Geraniol", dica: "Álcool que exala o aroma doce de rosas." },
+            { termo: "Anetol", dica: "Composto aromático que dá o aroma de erva-doce ou anis-estrelado." },
+            { termo: "Butirato de Etila", dica: "Éster com cheiro agradável que remete a abacaxi." },
+            { termo: "Mentona", dica: "Outra molécula da hortelã, mas com toque menos gelado e mais herbáceo." },
+            { termo: "Cânfora", dica: "Odor penetrante, canforáceo e medicinal, usado em pomadas descongestionantes." },
+            { termo: "Geosmina", dica: "Produzido por bactérias no solo, é o famoso 'cheiro de terra molhada/chuva'." },
+            { termo: "Skatol", dica: "Em alta concentração tem cheiro de fezes, mas extremamente diluído cheira a flores." },
+            { termo: "Acetoína", dica: "Confere o delicioso aroma cremoso de manteiga na pipoca de micro-ondas." },
+            { termo: "Ionona", dica: "Molécula que dá o aroma delicado de violetas." },
+            { termo: "Ácido Isovalérico", dica: "Responsável pelo cheiro azedo de chulé e queijos fortes." },
+            { termo: "Metilmercaptana", dica: "Composto de enxofre com cheiro de gás de cozinha (adicionado para segurança)." },
+            { termo: "Timol", dica: "Substância do tomilho e orégano, com cheiro herbal forte e antisséptico." },
+            { termo: "Terpineol", dica: "Traz o cheiro fresco de pinho e floresta." },
+            { termo: "Muscona", dica: "Aroma amadeirado e quente de almíscar (musk)." },
+            { termo: "Formiato de Etila", dica: "Éster com cheiro de rum; também detectado no centro da nossa galáxia." },
+            { termo: "Jasmona", dica: "Ketona que dá o perfume marcante e floral do jasmim." },
+            { termo: "Ácido Acético", dica: "Odor azedo característico do vinagre de cozinha." },
+            { termo: "Safrol", dica: "Aroma que lembra o chiclete de canela e sassafrás." },
+            { termo: "Capsaicina", dica: "Não tem muito cheiro, mas causa ardência química nas mucosas nasais e língua." },
+            { termo: "Acetato de Octila", dica: "Éster que mimetiza o cheiro de laranjas maduras." },
+            { termo: "Carvona", dica: "Dependendo do isômero ótico, cheira a hortelã-comum ou cominho." },
+            { termo: "Furaneol", dica: "Composto que dá o aroma doce de morango fresco." },
+            { termo: "Octanal", dica: "Aldeído de cadeia longa com cheiro marcante de casca de tangerina." },
+            { termo: "Pirazinas", dica: "Substâncias geradas na reação de Maillard; cheiro de café torrado e chocolate." },
+            { termo: "Ácido Butírico", dica: "Odor forte de manteiga rançosa ou vômito." },
+            { termo: "Citral", dica: "Mistura de isômeros com cheiro fortíssimo de capim-limão." },
+            { termo: "Nerol", dica: "Aroma fresco de flores de laranjeira." },
+            { termo: "Cadaverina", dica: "Dá o cheiro desagradável de carne em decomposição." },
+            { termo: "Cineol (Eucaliptol)", dica: "Componente principal do eucalipto; refrescante das vias aéreas." },
+            { termo: "Etilvanilina", dica: "Derivado sintético da vanilina, porém 3 a 4 vezes mais forte." },
+            { termo: "Acetato de Benzila", dica: "Éster amplamente usado para imitar o cheiro de pera e jasmim." },
+            { termo: "Bulbo Olfativo", dica: "Região do cérebro onde os sinais dos receptores de cheiro são processados." }
+        ];
+
+        // Estado do Sorteador
+        let termosSorteados = [];
+
+        // Inicializar aplicação
+        window.addEventListener('DOMContentLoaded', () => {
+            gerarPainelReferencia();
+            gerar35Cartelas();
+        });
+
+        // Preenche o painel de colinha/referência rápida
+        function gerarPainelReferencia() {
+            const container = document.getElementById('lista-referencia');
+            container.innerHTML = '';
+            
+            // Ordenar termos por ordem alfabética para facilitar busca do professor
+            const ordenados = [...termosBingo].sort((a, b) => a.termo.localeCompare(b.termo));
+            
+            ordenados.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "bg-slate-800 p-2.5 rounded border border-slate-700/50";
+                card.innerHTML = `
+                    <div class="font-bold text-emerald-400">${item.termo}</div>
+                    <div class="text-slate-300 text-[11px] mt-0.5 leading-snug">${item.dica}</div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Função para gerar as cartelas baseada em semente para garantir reprodutibilidade sem repetição
+        function gerar35Cartelas() {
+            const container = document.getElementById('container-cartelas');
+            container.innerHTML = '';
+
+            const totalCartelas = 35;
+            
+            // Loop para criar as páginas (2 cartelas por página para otimização A4 de impressão)
+            for (let i = 1; i <= totalCartelas; i += 2) {
+                const paginaDiv = document.createElement('div');
+                // Classes de estilo para visualização web e quebra de página de impressão
+                paginaDiv.className = "print-page bg-white p-4 md:p-8 rounded-2xl shadow-md border border-slate-200 space-y-8 md:space-y-12";
+                
+                // Primeira Cartela
+                const cartela1 = criarHtmlCartela(i);
+                paginaDiv.appendChild(cartela1);
+
+                // Segunda Cartela (se houver)
+                if (i + 1 <= totalCartelas) {
+                    // Linha divisória tracejada que aparece apenas no browser para guiar o corte
+                    const divisor = document.createElement('div');
+                    divisor.className = "no-print border-t-2 border-dashed border-slate-200 my-4 relative";
+                    divisor.innerHTML = `<span class="absolute right-4 -top-3 bg-slate-50 text-slate-400 text-xs px-2 font-mono"><i class="fa-solid fa-scissors"></i> Linha de Corte</span>`;
+                    paginaDiv.appendChild(divisor);
+
+                    const cartela2 = criarHtmlCartela(i + 1);
+                    paginaDiv.appendChild(cartela2);
+                }
+
+                container.appendChild(paginaDiv);
+            }
+        }
+
+        // Gera o conteúdo HTML e lógico de uma única cartela
+        function criarHtmlCartela(numeroCartela) {
+            const cartelaWrapper = document.createElement('div');
+            cartelaWrapper.className = "cartela bg-white p-4 rounded-xl border-2 border-slate-300 shadow-sm flex flex-col justify-between";
+            
+            // Tabela de termos únicos para esta cartela
+            const termosSelecionados = obterTermosAleatoriosParaCartela(numeroCartela);
+
+            // Cabeçalho da cartela
+            const header = document.createElement('div');
+            header.className = "cartela-header flex justify-between items-center bg-gradient-to-r from-emerald-500 to-teal-600 text-white px-4 py-2.5 rounded-lg mb-4";
+            header.innerHTML = `
+                <div>
+                    <span class="text-xs uppercase tracking-wider font-bold text-teal-100">BINGO QUÍMICO</span>
+                    <h3 class="font-black text-lg leading-tight">Química do Cheiro</h3>
+                </div>
+                <div class="text-right">
+                    <span class="bg-white/20 px-3 py-1 rounded-full text-xs font-bold">Cartela #${String(numeroCartela).padStart(2, '0')}</span>
+                </div>
+            `;
+            cartelaWrapper.appendChild(header);
+
+            // Grid 5x5 do Bingo
+            const grid = document.createElement('div');
+            grid.className = "cartela-grid grid grid-cols-5 gap-1 md:gap-2 text-center font-medium";
+
+            let termoIndex = 0;
+            for (let row = 0; row < 5; row++) {
+                for (let col = 0; col < 5; col++) {
+                    const celula = document.createElement('div');
+                    
+                    // Célula Central é o Coringa livre
+                    if (row === 2 && col === 2) {
+                        celula.className = "bg-amber-50 border border-amber-200 text-amber-800 flex flex-col justify-center items-center rounded p-1 min-h-[56px] md:min-h-[75px]";
+                        celula.innerHTML = `
+                            <i class="fa-solid fa-wind text-amber-500 text-sm md:text-base animate-pulse"></i>
+                            <span class="text-[9px] md:text-xs font-extrabold uppercase mt-1">OLFAÇÃO</span>
+                        `;
+                    } else {
+                        const termo = termosSelecionados[termoIndex];
+                        celula.className = "bg-slate-50 border border-slate-200 hover:bg-slate-100 transition text-slate-700 text-[10px] md:text-sm font-bold flex items-center justify-center rounded p-1 min-h-[56px] md:min-h-[75px] cursor-pointer break-all";
+                        celula.textContent = termo;
+                        celula.onclick = () => celula.classList.toggle('bg-teal-100'); // Permite marcar interativamente se usado em tablet/tela
+                        termoIndex++;
+                    }
+                    grid.appendChild(celula);
+                }
+            }
+            cartelaWrapper.appendChild(grid);
+
+            // Rodapé da cartela
+            const footer = document.createElement('div');
+            footer.className = "flex justify-between items-center text-[9px] text-slate-400 mt-3 pt-2 border-t border-slate-100";
+            footer.innerHTML = `
+                <span>Regras: Marque 5 células em linha, coluna ou diagonal.</span>
+                <span class="font-mono">ID: CH-${numeroCartela * 17 + 23}</span>
+            `;
+            cartelaWrapper.appendChild(footer);
+
+            return cartelaWrapper;
+        }
+
+        // Algoritmo determinístico de embaralhamento baseado em semente (seed)
+        // Isso garante que cada número de cartela sempre tenha os mesmos termos, mas sem duplicidades entre si
+        function obterTermosAleatoriosParaCartela(cartelaId) {
+            // Clonar termos originais
+            let pool = termosBingo.map(t => t.termo);
+            
+            // Função simples de pseudo-randomização baseada no ID da cartela
+            function random(seed) {
+                var x = Math.sin(seed++) * 10000;
+                return x - Math.floor(x);
+            }
+
+            // Embaralha o pool de termos de forma determinística
+            for (let i = pool.length - 1; i > 0; i--) {
+                const j = Math.floor(random(cartelaId + i) * (i + 1));
+                const temp = pool[i];
+                pool[i] = pool[j];
+                pool[j] = temp;
+            }
+
+            // Retorna apenas 24 termos (já que o centro é coringa)
+            return pool.slice(0, 24);
+        }
+
+        // LÓGICA DO SORTEADOR DO GLOBO
+        function sortearTermo() {
+            // Filtrar termos que ainda não foram sorteados
+            const disponiveis = termosBingo.filter(item => !termosSorteados.includes(item.termo));
+
+            if (disponiveis.length === 0) {
+                document.getElementById('termo-atual').textContent = "BINGO COMPLETO!";
+                document.getElementById('dica-atual').textContent = "Todas as 40 pedras moleculares já foram cantadas!";
+                document.getElementById('btn-sortear').disabled = true;
+                return;
+            }
+
+            // Sorteia um índice aleatório dos disponíveis
+            const sorteado = disponiveis[Math.floor(Math.random() * disponiveis.length)];
+            
+            // Adiciona aos sorteados
+            termosSorteados.push(sorteado.termo);
+
+            // Atualiza o painel principal
+            document.getElementById('termo-atual').textContent = sorteado.termo;
+            document.getElementById('dica-atual').textContent = `Dica de Cheiro: "${sorteado.dica}"`;
+            
+            // Atualiza histórico
+            atualizarHistorico();
+        }
+
+        function atualizarHistorico() {
+            const container = document.getElementById('historico-tags');
+            const countSpan = document.getElementById('count-sorteados');
+            
+            countSpan.textContent = termosSorteados.length;
+            container.innerHTML = '';
+
+            if (termosSorteados.length === 0) {
+                container.innerHTML = `<span class="text-slate-500 text-xs italic">Nenhum termo sorteado ainda.</span>`;
+                return;
+            }
+
+            // Renderiza as tags do histórico do mais recente ao mais antigo
+            [...termosSorteados].reverse().forEach((termo, index) => {
+                const tag = document.createElement('span');
+                // Destaca o mais recente
+                if (index === 0) {
+                    tag.className = "bg-emerald-500 text-slate-950 font-bold px-2.5 py-1 rounded text-xs shadow-sm flex items-center gap-1";
+                    tag.innerHTML = `<i class="fa-solid fa-star animate-spin"></i> ${termo}`;
+                } else {
+                    tag.className = "bg-slate-800 text-slate-300 font-medium px-2 py-1 rounded text-xs border border-slate-700";
+                    tag.textContent = termo;
+                }
+                container.appendChild(tag);
+            });
+        }
+
+        function resetarSorteio() {
+            termosSorteados = [];
+            document.getElementById('termo-atual').textContent = "- - -";
+            document.getElementById('dica-atual').textContent = 'Clique em "Sortear Termo" para começar!';
+            document.getElementById('btn-sortear').disabled = false;
+            atualizarHistorico();
+        }
+    </script>
+</body>
+</html>

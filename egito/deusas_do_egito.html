@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santuário das Deusas Egípcias</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700;900&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome (for icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tone.js for mystical audio synthesis -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        egyptian: {
+                            black: '#0a0a0c',
+                            darkBlue: '#0c162c',
+                            gold: '#d4af37',
+                            lightGold: '#f3e5ab',
+                            sand: '#dfcfb7',
+                            ruby: '#a12c2c',
+                        }
+                    },
+                    fontFamily: {
+                        cinzel: ['Cinzel', 'serif'],
+                        cinzelDeco: ['Cinzel Decorative', 'serif'],
+                        lora: ['Lora', 'serif'],
+                    },
+                    boxShadow: {
+                        'gold-glow': '0 0 15px rgba(212, 175, 55, 0.4)',
+                        'gold-glow-lg': '0 0 30px rgba(212, 175, 55, 0.6)',
+                        'blue-glow': '0 0 20px rgba(12, 22, 44, 0.8)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0a0a0c;
+            color: #dfcfb7;
+            font-family: 'Lora', serif;
+            overflow-x: hidden;
+        }
+        
+        .egyptian-heading {
+            font-family: 'Cinzel Decorative', serif;
+        }
+
+        .gold-border {
+            border-image: linear-gradient(to right, #8a7322, #d4af37, #f3e5ab, #d4af37, #8a7322) 1;
+        }
+
+        .gold-text-gradient {
+            background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #8a7322 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0c;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d4af37;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f3e5ab;
+        }
+
+        /* Ambient glowing background */
+        .ambient-glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.15;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes pulse-gold {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.03); opacity: 1; }
+        }
+        .pulse-gold-hover:hover {
+            animation: pulse-gold 2s infinite ease-in-out;
+        }
+
+        /* Card flip logic */
+        .card-inner {
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+        .card-flipped {
+            transform: rotateY(180deg);
+        }
+        .card-front, .card-back {
+            backface-visibility: hidden;
+        }
+        .card-back {
+            transform: rotateY(180deg);
+        }
+    </style>
+</head>
+<body class="relative min-h-screen bg-egyptian-black">
+
+    <!-- Ambient glowing backgrounds scattered around -->
+    <div class="ambient-glow bg-egyptian-gold w-[300px] h-[300px] top-20 left-10"></div>
+    <div class="ambient-glow bg-egyptian-darkBlue w-[400px] h-[400px] top-1/3 right-10"></div>
+    <div class="ambient-glow bg-egyptian-ruby w-[300px] h-[300px] bottom-20 left-1/4"></div>
+
+    <!-- Sound Activation Bar & Top Nav -->
+    <header class="sticky top-0 z-50 bg-egyptian-black/95 border-b border-egyptian-gold/30 backdrop-blur-md px-4 py-3">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <svg class="w-8 h-8 text-egyptian-gold" viewBox="0 0 100 100" fill="currentColor">
+                    <!-- Elegant Ankh Path -->
+                    <path d="M50 10C38.95 10 30 18.95 30 30C30 41.05 38.95 50 50 50C61.05 50 70 41.05 70 30C70 18.95 61.05 10 50 10ZM50 42C43.37 42 38 36.63 38 30C38 23.37 43.37 18 50 18C56.63 18 62 23.37 62 30C62 36.63 56.63 42 50 42Z"/>
+                    <path d="M46 54H54V85H46V54Z"/>
+                    <path d="M30 58H70V66H30V58Z"/>
+                </svg>
+                <a href="#" class="font-cinzel text-xl md:text-2xl font-bold tracking-widest text-egyptian-gold">PANTHEON AEGYPTUS</a>
+            </div>
+            
+            <nav class="flex items-center gap-6 text-sm font-cinzel tracking-wider">
+                <a href="#deusas" class="hover:text-egyptian-gold transition-colors duration-300">As Deusas</a>
+                <a href="#altar" class="hover:text-egyptian-gold transition-colors duration-300">O Altar</a>
+                <a href="#quiz" class="hover:text-egyptian-gold transition-colors duration-300">Quiz Místico</a>
+                <a href="#cosmo" class="hover:text-egyptian-gold transition-colors duration-300">Cosmologia</a>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <button id="audio-toggle" onclick="toggleMysticAudio()" class="flex items-center gap-2 bg-egyptian-darkBlue hover:bg-egyptian-gold hover:text-egyptian-black text-egyptian-gold border border-egyptian-gold/50 px-3 py-1.5 rounded-full text-xs transition-all duration-300 shadow-gold-glow">
+                    <i id="audio-icon" class="fa-solid fa-volume-xmark"></i>
+                    <span id="audio-status">Ativar Som Místico</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-[90vh] flex items-center justify-center overflow-hidden py-16 px-4">
+        <div class="absolute inset-0 z-0 opacity-40">
+            <!-- Mystical Stars & Lines Background via pure CSS gradients -->
+            <div class="w-full h-full bg-[radial-gradient(#d4af37_1px,transparent_1px)] [background-size:24px_24px] opacity-20"></div>
+        </div>
+
+        <div class="max-w-4xl mx-auto text-center relative z-10 flex flex-col items-center">
+            <!-- Eye of Horus Icon SVG -->
+            <div class="mb-6 text-egyptian-gold animate-float">
+                <svg class="w-24 h-24 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+                    <path d="M2.5 12c4.5-5 14.5-5 19 0M2.5 12c4.5 5 14.5 5 19 0" stroke-width="1.5"/>
+                    <path d="M12 12c-1.5 3-4 3.5-5.5 1" stroke-width="1.5"/>
+                </svg>
+            </div>
+
+            <h1 class="egyptian-heading text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-widest text-center mb-6 leading-tight">
+                <span class="gold-text-gradient">DEUSAS</span> <br>
+                <span class="text-egyptian-sand text-3xl sm:text-4xl md:text-5xl tracking-widest block mt-2">DO ANTIGO EGITO</span>
+            </h1>
+
+            <div class="h-1 w-48 bg-gradient-to-r from-transparent via-egyptian-gold to-transparent mb-8"></div>
+
+            <p class="font-lora text-lg md:text-xl text-egyptian-sand/90 max-w-2xl leading-relaxed mb-10 text-justify md:text-center">
+                Antes das pirâmides existirem, o cosmos era regido pelo sopro feminino da magia, da ordem e da criação. Adentre o santuário das neteru — as rainhas do céu, do deserto e do além-vida — e descubra o poder imortal que moldou uma civilização milenar.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 w-full justify-center">
+                <a href="#deusas" class="bg-gradient-to-r from-egyptian-gold to-egyptian-lightGold hover:from-egyptian-lightGold hover:to-egyptian-gold text-egyptian-black font-cinzel font-bold px-8 py-3 rounded-md transition-all duration-300 shadow-gold-glow-lg text-center transform hover:-translate-y-1">
+                    Explorar o Panteão
+                </a>
+                <a href="#altar" class="border border-egyptian-gold text-egyptian-gold hover:bg-egyptian-gold hover:text-egyptian-black font-cinzel font-bold px-8 py-3 rounded-md transition-all duration-300 text-center transform hover:-translate-y-1">
+                    Fazer uma Oferenda
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Goddess Directory Section -->
+    <section id="deusas" class="py-24 px-4 bg-egyptian-darkBlue/20 border-t border-egyptian-gold/20 relative">
+        <div class="max-w-7xl mx-auto">
+            
+            <div class="text-center mb-16">
+                <h2 class="font-cinzel text-3xl md:text-5xl font-bold tracking-widest text-egyptian-gold mb-4">O COMPÊNDIO DAS DIVINDADES</h2>
+                <p class="font-lora text-egyptian-sand/80 max-w-xl mx-auto">Filtre e clique nas deusas para revelar seus mitos, atribuições sagradas, símbolos de poder e mensagens ancestrais.</p>
+                <div class="flex justify-center gap-1 mt-6">
+                    <span class="w-2 h-2 rounded-full bg-egyptian-gold"></span>
+                    <span class="w-12 h-0.5 bg-egyptian-gold self-center"></span>
+                    <span class="w-2 h-2 rounded-full bg-egyptian-gold"></span>
+                </div>
+            </div>
+
+            <!-- Filter Controls -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12">
+                <button onclick="filterGoddesses('all')" class="filter-btn active bg-egyptian-gold text-egyptian-black border border-egyptian-gold font-cinzel px-4 py-2 rounded-md transition-all duration-300 text-sm">Todas</button>
+                <button onclick="filterGoddesses('magia')" class="filter-btn bg-egyptian-black text-egyptian-gold border border-egyptian-gold/50 hover:bg-egyptian-gold/20 font-cinzel px-4 py-2 rounded-md transition-all duration-300 text-sm">Magia & Cosmos</button>
+                <button onclick="filterGoddesses('guerra')" class="filter-btn bg-egyptian-black text-egyptian-gold border border-egyptian-gold/50 hover:bg-egyptian-gold/20 font-cinzel px-4 py-2 rounded-md transition-all duration-300 text-sm">Guerra & Proteção</button>
+                <button onclick="filterGoddesses('amor')" class="filter-btn bg-egyptian-black text-egyptian-gold border border-egyptian-gold/50 hover:bg-egyptian-gold/20 font-cinzel px-4 py-2 rounded-md transition-all duration-300 text-sm">Amor & Cura</button>
+                <button onclick="filterGoddesses('justiça')" class="filter-btn bg-egyptian-black text-egyptian-gold border border-egyptian-gold/50 hover:bg-egyptian-gold/20 font-cinzel px-4 py-2 rounded-md transition-all duration-300 text-sm">Justiça & Ordem</button>
+            </div>
+
+            <!-- Goddess Grid -->
+            <div id="goddess-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Goddess cards will be dynamically generated by JS for optimal customizability -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal for Goddess Details -->
+    <div id="goddess-modal" class="fixed inset-0 bg-egyptian-black/90 z-50 flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-300 backdrop-blur-md">
+        <div class="bg-egyptian-darkBlue border-2 border-egyptian-gold max-w-3xl w-full rounded-lg overflow-hidden shadow-gold-glow-lg max-h-[90vh] overflow-y-auto relative flex flex-col md:flex-row">
+            
+            <!-- Close Button -->
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-egyptian-gold hover:text-white text-2xl z-10 bg-egyptian-black/50 w-10 h-10 rounded-full flex items-center justify-center border border-egyptian-gold/30">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Modal Content (Inserted via JS) -->
+            <div id="modal-content" class="w-full flex flex-col md:flex-row">
+                <!-- Dynamic Content Goes Here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Altar of Offerings Section -->
+    <section id="altar" class="py-24 px-4 bg-egyptian-black relative border-t border-egyptian-gold/20">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="font-cinzel text-3xl md:text-5xl font-bold tracking-widest text-egyptian-gold mb-4">O ALTAR SAGRADO</h2>
+                <p class="font-lora text-egyptian-sand/80 max-w-xl mx-auto">Ofereça oferendas ritualísticas às deusas e ouça as palavras de orientação delas para a sua alma.</p>
+                <div class="flex justify-center gap-1 mt-6">
+                    <span class="w-2 h-2 rounded-full bg-egyptian-gold"></span>
+                    <span class="w-12 h-0.5 bg-egyptian-gold self-center"></span>
+                    <span class="w-2 h-2 rounded-full bg-egyptian-gold"></span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Column 1: Altar Setup -->
+                <div class="lg:col-span-7 bg-egyptian-darkBlue/40 border border-egyptian-gold/40 p-6 rounded-lg flex flex-col justify-between shadow-gold-glow relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-t from-egyptian-black/50 to-transparent pointer-events-none"></div>
+                    
+                    <div>
+                        <h3 class="font-cinzel text-xl text-egyptian-gold mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-circle-nodes"></i> 1. Escolha a Divindade
+                        </h3>
+                        <div class="grid grid-cols-3 gap-3 mb-6">
+                            <!-- Divine Avatars -->
+                            <button onclick="selectAltarGoddess('isis')" id="btn-altar-isis" class="altar-goddess-btn border border-egyptian-gold/30 p-2 rounded flex flex-col items-center bg-egyptian-black/35 hover:border-egyptian-gold transition-all duration-300">
+                                <span class="text-2xl">✨</span>
+                                <span class="font-cinzel text-xs text-egyptian-gold mt-1">Ísis</span>
+                            </button>
+                            <button onclick="selectAltarGoddess('bastet')" id="btn-altar-bastet" class="altar-goddess-btn border border-egyptian-gold/30 p-2 rounded flex flex-col items-center bg-egyptian-black/35 hover:border-egyptian-gold transition-all duration-300">
+                                <span class="text-2xl">🐈</span>
+                                <span class="font-cinzel text-xs text-egyptian-gold mt-1">Bastet</span>
+                            </button>
+                            <button onclick="selectAltarGoddess('sekhmet')" id="btn-altar-sekhmet" class="altar-goddess-btn border border-egyptian-gold/30 p-2 rounded flex flex-col items-center bg-egyptian-black/35 hover:border-egyptian-gold transition-all duration-300">
+                                <span class="text-2xl">🦁</span>
+                                <span class="font-cinzel text-xs text-egyptian-gold mt-1">Sekhmet</span>
+                            </button>
+                            <button onclick="selectAltarGoddess('hathor')" id="btn-altar-hathor" class="altar-goddess-btn border border-egyptian-gold/30 p-2 rounded flex flex-col items-center bg-egyptian-black/35 hover:border-egyptian-gold transition-all duration-300">
+                                <span class="text-2xl">👑</span>
+                                <span class="font-cinzel text-xs text-egyptian-gold mt-1">Hathor</span>
+                            </button>
+                            <button onclick="selectAltarGoddess('maat')" id="btn-altar-maat" class="altar-goddess-btn border border-egyptian-gold/30 p-2 rounded flex flex-col items-center bg-egyptian-black/35 hover:border-egyptian-gold transition-all duration-300">
+                                <span class="text-2xl">🪶</span>
+                                <span class="font-cinzel text-xs text-egyptian-gold mt-1">Ma'at</span>
+                            </button>
+                            <button onclick="selectAltarGoddess('nut')" id="btn-altar-nut" class="altar-goddess-btn border border-egyptian-gold/30 p-2 rounded flex flex-col items-center bg-egyptian-black/35 hover:border-egyptian-gold transition-all duration-300">
+                                <span class="text-2xl">🌌</span>
+                                <span class="font-cinzel text-xs text-egyptian-gold mt-1">Nut</span>
+                            </button>
+                        </div>
+
+                        <h3 class="font-cinzel text-xl text-egyptian-gold mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-gift"></i> 2. Escolha o Ofício
+                        </h3>
+                        <div class="grid grid-cols-4 gap-2 mb-6">
+                            <!-- Offerings -->
+                            <button onclick="selectOffering('incenso')" id="btn-offering-incenso" class="offering-btn border border-egyptian-gold/30 p-2 rounded flex flex-col items-center bg-egyptian-black/35 hover:border-egyptian-gold transition-all duration-300">
+                                <span class="text-2xl">💨</span>
+                                <span class="font-cinzel text-[10px] text-egyptian-sand mt-1">Incenso</span>
+                            </button>
+                            <button onclick="selectOffering('lotus')" id="btn-offering-lotus" class="offering-btn border border-egyptian-gold/30 p-2 rounded flex flex-col items-center bg-egyptian-black/35 hover:border-egyptian-gold transition-all duration-300">
+                                <span class="text-2xl">🪷</span>
+                                <span class="font-cinzel text-[10px] text-egyptian-sand mt-1">Lótus</span>
+                            </button>
+                            <button onclick="selectOffering('agua')" id="btn-offering-agua" class="offering-btn border border-egyptian-gold/30 p-2 rounded flex flex-col items-center bg-egyptian-black/35 hover:border-egyptian-gold transition-all duration-300">
+                                <span class="text-2xl">🍷</span>
+                                <span class="font-cinzel text-[10px] text-egyptian-sand mt-1">Vinho</span>
+                            </button>
+                            <button onclick="selectOffering('ouro')" id="btn-offering-ouro" class="offering-btn border border-egyptian-gold/30 p-2 rounded flex flex-col items-center bg-egyptian-black/35 hover:border-egyptian-gold transition-all duration-300">
+                                <span class="text-2xl">🪙</span>
+                                <span class="font-cinzel text-[10px] text-egyptian-sand mt-1">Ouro</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <button onclick="performOffering()" class="w-full bg-gradient-to-r from-egyptian-gold to-egyptian-lightGold hover:from-egyptian-lightGold hover:to-egyptian-gold text-egyptian-black font-cinzel font-bold py-3 px-6 rounded transition-all duration-300 shadow-gold-glow uppercase tracking-wider">
+                            Entregar Oferenda
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Column 2: Altar Interactive Feedback Screen -->
+                <div class="lg:col-span-5 border border-egyptian-gold/40 p-6 rounded-lg bg-egyptian-black flex flex-col items-center justify-center relative overflow-hidden min-h-[350px]">
+                    <!-- Sacred Canvas representation -->
+                    <div class="absolute inset-0 flex items-center justify-center opacity-10">
+                        <i class="fa-solid fa-lines-leaning text-[200px] text-egyptian-gold"></i>
+                    </div>
+
+                    <!-- Ritual Visualization -->
+                    <div id="altar-visual" class="relative z-10 flex flex-col items-center text-center">
+                        <div id="altar-glyph-container" class="w-24 h-24 rounded-full border border-egyptian-gold/40 flex items-center justify-center mb-6 bg-egyptian-darkBlue shadow-gold-glow animate-float">
+                            <i id="altar-glyph" class="fa-solid fa-fire-burner text-3xl text-egyptian-gold"></i>
+                        </div>
+                        <h4 id="altar-title" class="font-cinzel text-lg text-egyptian-gold tracking-widest mb-2">ALTAR ADORMECIDO</h4>
+                        <p id="altar-desc" class="text-sm text-egyptian-sand/70 px-4 leading-relaxed">Selecione uma divindade e o presente que você deseja oferecer a ela para acender a chama sagrada.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Personality Quiz Section -->
+    <section id="quiz" class="py-24 px-4 bg-egyptian-darkBlue/25 border-t border-egyptian-gold/20">
+        <div class="max-w-4xl mx-auto bg-egyptian-black/80 border border-egyptian-gold/50 rounded-lg p-6 sm:p-10 shadow-gold-glow-lg">
+            
+            <div class="text-center mb-8">
+                <span class="text-xs uppercase tracking-widest text-egyptian-gold font-cinzel">Oráculo de Thoth</span>
+                <h2 class="font-cinzel text-3xl md:text-4xl font-bold text-egyptian-gold mt-2">QUAL DEUSA GUIA SUA JORNADA?</h2>
+                <div class="h-0.5 w-24 bg-egyptian-gold mx-auto mt-4"></div>
+            </div>
+
+            <!-- Quiz Screen 1: Welcome/Start -->
+            <div id="quiz-start-screen" class="text-center flex flex-col items-center">
+                <p class="text-egyptian-sand text-lg leading-relaxed mb-8 max-w-xl">
+                    As forças elementais do Antigo Egito ainda reverberam nos cantos da alma humana. Responda com sua essência e revele com qual das divindades do panteão você partilha seu poder primordial.
+                </p>
+                <button onclick="startQuiz()" class="bg-egyptian-gold hover:bg-egyptian-lightGold text-egyptian-black font-cinzel font-bold py-3 px-8 rounded transition-all duration-300 shadow-gold-glow uppercase tracking-wider text-sm">
+                    Consultar o Oráculo
+                </button>
+            </div>
+
+            <!-- Quiz Screen 2: Question (Hidden initially) -->
+            <div id="quiz-question-screen" class="hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <span id="question-progress" class="font-cinzel text-xs text-egyptian-gold">Pergunta 1 de 5</span>
+                    <span class="h-1 bg-egyptian-gold/30 flex-grow mx-4 rounded-full overflow-hidden">
+                        <span id="question-bar" class="h-full bg-egyptian-gold block" style="width: 20%"></span>
+                    </span>
+                </div>
+                
+                <h3 id="question-text" class="font-cinzel text-xl md:text-2xl text-egyptian-sand mb-8 leading-snug">Qual dos seguintes ambientes traz paz à sua alma?</h3>
+
+                <div id="answers-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Dynamic Answer Buttons Inserted Here -->
+                </div>
+            </div>
+
+            <!-- Quiz Screen 3: Result (Hidden initially) -->
+            <div id="quiz-result-screen" class="hidden text-center flex flex-col items-center">
+                <div class="w-20 h-20 rounded-full border-2 border-egyptian-gold flex items-center justify-center mb-6 animate-float bg-egyptian-darkBlue">
+                    <span id="result-emoji" class="text-4xl">✨</span>
+                </div>
+                <span class="font-cinzel text-sm text-egyptian-gold uppercase tracking-widest">Sua Guardiã Espiritual é</span>
+                <h3 id="result-name" class="font-cinzel text-3xl md:text-5xl font-bold text-egyptian-gold mt-2 mb-4">ÍSIS</h3>
+                <p id="result-desc" class="text-egyptian-sand text-justify sm:text-center leading-relaxed max-w-2xl mb-8">
+                    Isis representa a maternidade divina, a alquimia cósmica e a força restauradora. Você é uma pessoa sábia, intuitiva, focada no bem dos seus entes queridos e sempre capaz de encontrar luz em meio às sombras.
+                </p>
+                
+                <div class="flex flex-wrap gap-4 justify-center">
+                    <button onclick="restartQuiz()" class="border border-egyptian-gold text-egyptian-gold hover:bg-egyptian-gold hover:text-egyptian-black font-cinzel py-2.5 px-6 rounded transition-all duration-300 text-sm">
+                        Refazer Teste
+                    </button>
+                    <button onclick="shareQuizResult()" class="bg-egyptian-gold hover:bg-egyptian-lightGold text-egyptian-black font-cinzel font-bold py-2.5 px-6 rounded transition-all duration-300 shadow-gold-glow text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-share-nodes"></i> Copiar Resultado
+                    </button>
+                </div>
+                <!-- Custom alert box within the layout for notification -->
+                <div id="share-toast" class="mt-4 text-xs text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-3 py-1.5 rounded opacity-0 transition-all duration-300">
+                    Copiado para a área de transferência com sucesso!
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cosmology Section -->
+    <section id="cosmo" class="py-24 px-4 bg-egyptian-black border-t border-egyptian-gold/20 relative">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="font-cinzel text-3xl md:text-5xl font-bold tracking-widest text-egyptian-gold mb-4">COSMOLOGIA EGÍPCIA</h2>
+                <p class="font-lora text-egyptian-sand/80 max-w-xl mx-auto">Como os antigos egípcios imaginavam a mecânica e o ciclo sagrado do Universo.</p>
+                <div class="flex justify-center gap-1 mt-6">
+                    <span class="w-2 h-2 rounded-full bg-egyptian-gold"></span>
+                    <span class="w-12 h-0.5 bg-egyptian-gold self-center"></span>
+                    <span class="w-2 h-2 rounded-full bg-egyptian-gold"></span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Visual Interactive Map -->
+                <div class="relative bg-egyptian-darkBlue/30 border border-egyptian-gold/30 rounded-lg p-6 flex flex-col items-center justify-center">
+                    <!-- Cosmic SVG representation of Nut, Shu and Geb -->
+                    <svg class="w-full max-w-md h-auto" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Nut (The Sky Arch) -->
+                        <path d="M 50,230 C 50,50 350,50 350,230" stroke="#d4af37" stroke-width="4" stroke-dasharray="3,3" id="svg-nut" class="cursor-pointer hover:stroke-white transition-all duration-300"/>
+                        <!-- Star particles along the arch -->
+                        <circle cx="90" cy="140" r="3" fill="#f3e5ab" />
+                        <circle cx="150" cy="85" r="3" fill="#f3e5ab" />
+                        <circle cx="200" cy="70" r="4" fill="#f3e5ab" />
+                        <circle cx="250" cy="85" r="3" fill="#f3e5ab" />
+                        <circle cx="310" cy="140" r="3" fill="#f3e5ab" />
+
+                        <!-- Shu (The Air - Support) -->
+                        <line x1="200" y1="230" x2="200" y2="100" stroke="#a12c2c" stroke-width="2" stroke-dasharray="5,5" id="svg-shu" class="cursor-pointer hover:stroke-white transition-all duration-300"/>
+                        <path d="M 180,105 L 200,90 L 220,105" stroke="#a12c2c" stroke-width="2" />
+                        
+                        <!-- Geb (The Earth lying down) -->
+                        <path d="M 40,240 Q 200,210 360,240" stroke="#dfcfb7" stroke-width="4" id="svg-geb" class="cursor-pointer hover:stroke-white transition-all duration-300"/>
+                        <!-- Little mountains on earth -->
+                        <polygon points="100,230 115,215 130,230" fill="#dfcfb7" opacity="0.5"/>
+                        <polygon points="270,235 285,220 300,235" fill="#dfcfb7" opacity="0.5"/>
+
+                        <!-- Labels -->
+                        <text x="200" y="45" fill="#d4af37" font-family="Cinzel" font-size="14" text-anchor="middle" class="cursor-pointer" onclick="showCosmoDetail('nut')">NUT (O CÉU)</text>
+                        <text x="200" y="160" fill="#a12c2c" font-family="Cinzel" font-size="14" text-anchor="middle" class="cursor-pointer" onclick="showCosmoDetail('shu')">SHU (O AR)</text>
+                        <text x="200" y="275" fill="#dfcfb7" font-family="Cinzel" font-size="14" text-anchor="middle" class="cursor-pointer" onclick="showCosmoDetail('geb')">GEB (A TERRA)</text>
+                    </svg>
+                    
+                    <span class="text-xs text-egyptian-gold/60 mt-4 italic">Toque nos nomes acima ou nos elementos para explorar o ciclo cósmico.</span>
+                </div>
+
+                <!-- Descriptive Information Panel -->
+                <div class="flex flex-col justify-center">
+                    <h3 id="cosmo-title" class="font-cinzel text-2xl md:text-3xl font-bold text-egyptian-gold mb-4 uppercase">O Domínio Celestial</h3>
+                    <div id="cosmo-content" class="text-egyptian-sand/90 font-lora text-base leading-relaxed space-y-4">
+                        <p>
+                            Para os sacerdotes egípcios de Heliópolis, a mecânica cósmica baseava-se na separação eterna entre a terra e a abóbada estrelada, permitindo que a vida e a ordem de Ma'at existissem.
+                        </p>
+                        <p class="border-l-2 border-egyptian-gold pl-4 italic">
+                            Nut, a deusa do céu, estende-se em arco sobre seu irmão Geb (a terra), amparada pelo sopro divino de seu pai Shu (o deus do ar).
+                        </p>
+                        <p>
+                            Todas as noites, Nut engole o sol (o deus Ra), fazendo-o viajar pelo seu corpo subterrâneo e renascer triunfante ao amanhecer, assegurando a continuidade da criação.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="bg-egyptian-black border-t border-egyptian-gold/30 py-12 px-4 text-center text-sm relative z-10">
+        <div class="max-w-4xl mx-auto flex flex-col items-center gap-6">
+            <!-- Footer Icon Symbol -->
+            <div class="text-egyptian-gold">
+                <i class="fa-solid fa-scale-balanced text-4xl"></i>
+            </div>
+            
+            <p class="font-cinzel text-egyptian-gold tracking-widest text-lg font-bold">
+                MANTENHA A MA'AT EM SEU CORAÇÃO
+            </p>
+            
+            <p class="font-lora text-egyptian-sand/60 max-w-md leading-relaxed">
+                Este portal foi erguido para reavivar a memória histórica e cultural das antigas divindades do Egito, celebrando sua herança artística, mítica e filosófica.
+            </p>
+
+            <div class="flex gap-4">
+                <a href="#deusas" class="text-egyptian-gold hover:text-white transition-colors"><i class="fa-brands fa-instagram text-xl"></i></a>
+                <a href="#altar" class="text-egyptian-gold hover:text-white transition-colors"><i class="fa-brands fa-pinterest text-xl"></i></a>
+                <a href="#quiz" class="text-egyptian-gold hover:text-white transition-colors"><i class="fa-brands fa-twitter text-xl"></i></a>
+            </div>
+
+            <p class="text-[11px] text-egyptian-sand/40 font-cinzel tracking-wider mt-4">
+                &copy; 2026 Pantheon Aegyptus — Todos os direitos reservados.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // --- 1. Audio Setup with Tone.js ---
+        let audioActive = false;
+        let droneOsc, chimeSynth, metalSynth;
+        let delayEffect, filterEffect;
+
+        function initAudio() {
+            // Setup simple mystical drone (Low G synth pad)
+            droneOsc = new Tone.Oscillator({
+                frequency: 98, // G2
+                type: "sawtooth",
+                volume: -24
+            });
+
+            // Delay and high filter for mystical vibe
+            filterEffect = new Tone.Filter(800, "lowpass").toDestination();
+            delayEffect = new Tone.FeedbackDelay("1/4", 0.6).connect(filterEffect);
+            
+            // Warm pad filter
+            const padFilter = new Tone.Filter(300, "lowpass").connect(filterEffect);
+            droneOsc.connect(padFilter);
+
+            // Chime Synth for UI interactions & blessings
+            chimeSynth = new Tone.PolySynth(Tone.Synth, {
+                oscillator: { type: "sine" },
+                envelope: { attack: 0.1, decay: 0.8, sustain: 0.3, release: 2.5 }
+            }).connect(delayEffect);
+            chimeSynth.volume.value = -8;
+
+            // Extra metal clang for the Altar
+            metalSynth = new Tone.MetalSynth({
+                frequency: 250,
+                envelope: { attack: 0.001, decay: 1.4, release: 0.2 },
+                harmonicity: 5.1,
+                modulationIndex: 32,
+                resonance: 4000,
+                volume: -15
+            }).connect(filterEffect);
+        }
+
+        async function toggleMysticAudio() {
+            if (!droneOsc) {
+                initAudio();
+            }
+
+            if (!audioActive) {
+                // Audio initiation policy bypass
+                await Tone.start();
+                droneOsc.start();
+                audioActive = true;
+                document.getElementById('audio-icon').className = 'fa-solid fa-volume-high';
+                document.getElementById('audio-status').innerText = 'Silenciar';
+                playChimeScale();
+            } else {
+                droneOsc.stop();
+                audioActive = false;
+                document.getElementById('audio-icon').className = 'fa-solid fa-volume-xmark';
+                document.getElementById('audio-status').innerText = 'Ativar Som Místico';
+            }
+        }
+
+        function playChimeScale() {
+            if (!audioActive) return;
+            const now = Tone.now();
+            chimeSynth.triggerAttackRelease("G5", "8n", now);
+            chimeSynth.triggerAttackRelease("B5", "8n", now + 0.15);
+            chimeSynth.triggerAttackRelease("D6", "8n", now + 0.3);
+            chimeSynth.triggerAttackRelease("G6", "4n", now + 0.45);
+        }
+
+        function playDarkChime() {
+            if (!audioActive) return;
+            const now = Tone.now();
+            chimeSynth.triggerAttackRelease("G4", "8n", now);
+            chimeSynth.triggerAttackRelease("Bb4", "8n", now + 0.2);
+            chimeSynth.triggerAttackRelease("D5", "8n", now + 0.4);
+            chimeSynth.triggerAttackRelease("Eb5", "4n", now + 0.6);
+        }
+
+        // --- 2. Goddesses Database ---
+        const goddesses = [
+            {
+                id: 'isis',
+                name: 'Ísis',
+                title: 'Deusa da Magia, Maternidade e Alquimia',
+                category: 'magia',
+                emoji: '✨',
+                icon: 'fa-wand-sparkles',
+                shortDesc: 'A arquiteta dos feitiços e da ressurreição, detentora do nome secreto do Deus Sol.',
+                fullDesc: 'Ísis é a deusa egípcia por excelência. Quando seu marido Osíris foi despedaçado pelo invejoso Set, ela reuniu suas partes com infinita devoção e usou seu grande domínio mágico para devolvê-lo à vida, gerando posteriormente Hórus. Ela possui asas de falcão, com as quais soprou a vida de volta ao amado, simbolizando o amor inabalável, a ressurreição e a inteligência transcendental que cura o incurável.',
+                powerStats: { magia: 98, cura: 95, protecao: 90 },
+                sacredAnimal: 'Falcão / Milhafre',
+                symbol: 'Nó de Ísis (Tyet) e Ankh',
+                quote: '"Eu sou tudo o que foi, que é e que será, e nenhum mortal ainda ousou erguer o meu véu."'
+            },
+            {
+                id: 'bastet',
+                name: 'Bastet',
+                title: 'Deusa Gata do Lar, Fertilidade e Proteção',
+                category: 'guerra',
+                emoji: '🐈',
+                icon: 'fa-cat',
+                shortDesc: 'Defensora dócil do lar e protetora feroz que aniquila a serpente Apófis sob a escuridão.',
+                fullDesc: 'Originalmente uma deusa leoa solar feroz, Bastet evoluiu com o tempo para adotar a imagem de uma graciosa gata doméstica. Ela é a personificação do calor suave do Sol, da música, da sensualidade feminina e da fertilidade doméstica. No entanto, sua natureza leonina adormecida acorda quando as forças das trevas atacam: com suas garras, ela estraçalha a serpente Apófis que ameaça devorar o Sol no submundo.',
+                powerStats: { magia: 75, cura: 80, protecao: 95 },
+                sacredAnimal: 'Gato doméstico',
+                symbol: 'Sistro (instrumento musical sacudido)',
+                quote: '"No silêncio dos meus passos reside a proteção da sua casa, e no brilho dos meus olhos, a derrota das sombras."'
+            },
+            {
+                id: 'sekhmet',
+                name: 'Sekhmet',
+                title: 'Deusa Leoa da Guerra, Fogo e Cura',
+                category: 'guerra',
+                emoji: '🦁',
+                icon: 'fa-fire',
+                shortDesc: 'O Olho de Ra que puniu os rebeldes e cujos sopros de deserto causam e curam epidemias.',
+                fullDesc: 'Seu nome significa "A Poderosa". Nascida do olhar escaldante do Deus Sol Ra, Sekhmet é o fogo solar purificador. Ela quase extinguiu a humanidade quando foi enviada para castigar os ímpios, sendo acalmada apenas por cerveja avermelhada. Curiosamente, embora seja a deusa da destruição militar, os médicos e curandeiros egípcios eram seus sacerdotes, pois aquele que tem o poder de desencadear a peste também detém o antídoto definitivo para curá-la.',
+                powerStats: { magia: 85, cura: 92, protecao: 98 },
+                sacredAnimal: 'Leão',
+                symbol: 'Disco solar rodeado pela serpente Uraeus',
+                quote: '"Seu medo é meu banquete, mas sua coragem é meu templo. Chame o meu nome diante da batalha e os ventos do deserto soprarão ao seu lado."'
+            },
+            {
+                id: 'hathor',
+                name: 'Hathor',
+                title: 'Deusa do Amor, Beleza e Música',
+                category: 'amor',
+                emoji: '👑',
+                icon: 'fa-music',
+                shortDesc: 'A Grande Mãe cósmica, protetora do prazer, da dança e da passagem pacífica para o além-túmulo.',
+                fullDesc: 'Hathor é a "Vaca Celestial" cujo ventre abriga o céu estrelado. Ela personifica a celebração festiva, o amor romântico, as artes e as fragrâncias. Como deusa da maternidade, assistia os partos, e como deusa do ocidente, acolhia os defuntos nas portas do submundo com água fresca e pão, guiando as almas na travessia cósmica com sua beleza acolhedora.',
+                powerStats: { magia: 80, cura: 90, protecao: 85 },
+                sacredAnimal: 'Vaca / Novilha',
+                symbol: 'Sistro e Chifres de vaca sustentando o Sol',
+                quote: '"Dance sob minha luz, beba o néctar do lótus e liberte seu coração do peso do mundo, pois eu sou a alegria eterna que preenche o cosmos."'
+            },
+            {
+                id: 'maat',
+                name: 'Ma\'at',
+                title: 'Deusa da Verdade, Justiça e Harmonia Cósmica',
+                category: 'justiça',
+                emoji: '🪶',
+                icon: 'fa-scale-balanced',
+                shortDesc: 'A guardiã da ordem universal e detentora da pena da verdade que julga todos os corações.',
+                fullDesc: 'Ma\'at não é apenas uma deusa, ela é a força abstrata que mantém as estrelas no céu, as marés do Nilo e a harmonia social do Egito. No Tribunal de Osíris, o coração do falecido era pesado contra a sua Pena de Avestruz Sagrada. Se o coração estivesse mais leve ou equilibrado com a pena, a alma ganhava entrada eterna nos campos do Aaru; se estivesse pesado de maldade, era devorado.',
+                powerStats: { magia: 85, cura: 70, protecao: 90 },
+                sacredAnimal: 'Avestruz (através de sua pena)',
+                symbol: 'A Pena da Verdade',
+                quote: '"Fale com verdade, faça o que é reto e ande em paz, para que seu coração não tema o julgamento da balança imortal."'
+            },
+            {
+                id: 'nut',
+                name: 'Nut',
+                title: 'Deusa do Céu Estrelado e do Firmamento',
+                category: 'magia',
+                emoji: '🌌',
+                icon: 'fa-moon',
+                shortDesc: 'A majestosa abóbada cósmica que abraça a Terra e dá à luz o Sol todas as manhãs.',
+                fullDesc: 'Nut é a mãe dos maiores deuses (Ísis, Osíris, Set e Néftis). Ela é descrita como uma mulher de corpo gigantesco incrustado de constelações resplandecentes, arqueando-se sobre seu marido Geb (a Terra). Ela protege as almas que sobem para se tornarem estrelas permanentes no céu e, através de seu ciclo eterno de tragar o sol ao anoitecer e fazê-lo renascer, personifica a regeneração cósmica interminável.',
+                powerStats: { magia: 95, cura: 80, protecao: 92 },
+                sacredAnimal: 'Porca Celeste / Íbis',
+                symbol: 'Vaso de água sagrada e abóbada estelar',
+                quote: '"Eu sou o teto estelar que te abriga. No final da sua jornada na terra, eu o acolherei em meu corpo escuro e reluzente para transformá-lo em uma estrela imperecível."'
+            }
+        ];
+
+        // --- 3. Dynamic Goddess Rendering & Filtering ---
+        function displayGoddesses(list) {
+            const grid = document.getElementById('goddess-grid');
+            grid.innerHTML = '';
+            
+            list.forEach(goddess => {
+                grid.innerHTML += `
+                    <div class="group relative bg-egyptian-black/60 border border-egyptian-gold/30 rounded-lg overflow-hidden shadow-gold-glow hover:border-egyptian-gold hover:shadow-gold-glow-lg transition-all duration-500 transform hover:-translate-y-2 cursor-pointer flex flex-col justify-between" onclick="openGoddessModal('${goddess.id}')">
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-4">
+                                <span class="text-4xl bg-egyptian-darkBlue p-3 rounded-full border border-egyptian-gold/25 text-egyptian-gold">${goddess.emoji}</span>
+                                <span class="text-[10px] uppercase tracking-widest font-cinzel text-egyptian-gold bg-egyptian-gold/10 px-2 py-1 rounded-full border border-egyptian-gold/20">${goddess.category}</span>
+                            </div>
+                            
+                            <h3 class="font-cinzel text-2xl font-bold tracking-widest text-egyptian-gold group-hover:text-egyptian-lightGold transition-colors mb-1">${goddess.name}</h3>
+                            <p class="font-cinzel text-xs text-egyptian-sand/70 mb-4 tracking-wider">${goddess.title}</p>
+                            <p class="font-lora text-sm text-egyptian-sand/95 leading-relaxed italic border-l border-egyptian-gold/30 pl-3 mb-6">"${goddess.quote}"</p>
+                            <p class="font-lora text-sm text-egyptian-sand/80 line-clamp-3">${goddess.shortDesc}</p>
+                        </div>
+                        
+                        <div class="bg-egyptian-darkBlue/50 border-t border-egyptian-gold/20 p-4 text-center group-hover:bg-egyptian-gold group-hover:text-egyptian-black transition-all duration-300">
+                            <span class="font-cinzel text-xs font-bold tracking-widest uppercase flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-book-open"></i> Desvelar Mistérios
+                            </span>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function filterGoddesses(category) {
+            playChimeScale();
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('active', 'bg-egyptian-gold', 'text-egyptian-black');
+                btn.classList.add('bg-egyptian-black', 'text-egyptian-gold');
+            });
+
+            const activeBtn = event.currentTarget;
+            activeBtn.classList.add('active', 'bg-egyptian-gold', 'text-egyptian-black');
+            activeBtn.classList.remove('bg-egyptian-black', 'text-egyptian-gold');
+
+            if (category === 'all') {
+                displayGoddesses(goddesses);
+            } else {
+                const filtered = goddesses.filter(g => g.category === category);
+                displayGoddesses(filtered);
+            }
+        }
+
+        // --- 4. Modal Interactions ---
+        function openGoddessModal(id) {
+            playChimeScale();
+            const goddess = goddesses.find(g => g.id === id);
+            const modal = document.getElementById('goddess-modal');
+            const content = document.getElementById('modal-content');
+
+            content.innerHTML = `
+                <!-- Left side: Symbolism/Artistic Info -->
+                <div class="w-full md:w-1/3 bg-egyptian-black border-r border-egyptian-gold/20 p-8 flex flex-col justify-center items-center text-center">
+                    <div class="text-6xl mb-4 bg-egyptian-darkBlue p-6 rounded-full border border-egyptian-gold/30 shadow-gold-glow animate-float">
+                        ${goddess.emoji}
+                    </div>
+                    <h3 class="font-cinzel text-3xl font-extrabold text-egyptian-gold tracking-widest uppercase mb-1">${goddess.name}</h3>
+                    <p class="font-cinzel text-xs text-egyptian-sand/80 tracking-widest mb-6">${goddess.title}</p>
+                    
+                    <div class="space-y-4 w-full text-left font-lora text-xs border-t border-egyptian-gold/20 pt-6">
+                        <div>
+                            <span class="block font-cinzel text-[10px] text-egyptian-gold uppercase tracking-wider">Animal Sagrado</span>
+                            <span class="text-egyptian-sand text-sm font-semibold">${goddess.sacredAnimal}</span>
+                        </div>
+                        <div>
+                            <span class="block font-cinzel text-[10px] text-egyptian-gold uppercase tracking-wider">Símbolo Sagrado</span>
+                            <span class="text-egyptian-sand text-sm font-semibold">${goddess.symbol}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right side: Detailed Narrative & Stat bars -->
+                <div class="w-full md:w-2/3 p-8 flex flex-col justify-between">
+                    <div>
+                        <h4 class="font-cinzel text-lg text-egyptian-gold tracking-widest mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-scroll text-sm"></i> O Mito Sagrado
+                        </h4>
+                        <p class="text-egyptian-sand/90 leading-relaxed font-lora text-sm md:text-base text-justify mb-8">
+                            ${goddess.fullDesc}
+                        </p>
+
+                        <h4 class="font-cinzel text-lg text-egyptian-gold tracking-widest mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-chart-bar text-sm"></i> Atributos Divinos
+                        </h4>
+                        <!-- Stats rendering -->
+                        <div class="space-y-3 mb-6">
+                            <div>
+                                <div class="flex justify-between text-xs font-cinzel text-egyptian-sand mb-1 uppercase tracking-wider">
+                                    <span>Magia Cósmica</span>
+                                    <span>${goddess.powerStats.magia}%</span>
+                                </div>
+                                <div class="h-1.5 bg-egyptian-black border border-egyptian-gold/30 rounded-full overflow-hidden">
+                                    <div class="h-full bg-egyptian-gold" style="width: ${goddess.powerStats.magia}%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-cinzel text-egyptian-sand mb-1 uppercase tracking-wider">
+                                    <span>Cura e Restauração</span>
+                                    <span>${goddess.powerStats.cura}%</span>
+                                </div>
+                                <div class="h-1.5 bg-egyptian-black border border-egyptian-gold/30 rounded-full overflow-hidden">
+                                    <div class="h-full bg-egyptian-gold" style="width: ${goddess.powerStats.cura}%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-cinzel text-egyptian-sand mb-1 uppercase tracking-wider">
+                                    <span>Poder de Proteção</span>
+                                    <span>${goddess.powerStats.protecao}%</span>
+                                </div>
+                                <div class="h-1.5 bg-egyptian-black border border-egyptian-gold/30 rounded-full overflow-hidden">
+                                    <div class="h-full bg-egyptian-gold" style="width: ${goddess.powerStats.protecao}%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-egyptian-gold/20 pt-6 mt-6">
+                        <span class="font-cinzel text-[10px] text-egyptian-gold uppercase tracking-widest block mb-2">Mensagem do Oráculo</span>
+                        <p class="font-lora text-sm italic text-egyptian-lightGold">
+                            "${goddess.quote}"
+                        </p>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            // Timeout to allow browser processing of transition opacity
+            setTimeout(() => {
+                modal.classList.add('opacity-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('goddess-modal');
+            modal.classList.remove('opacity-100');
+            playDarkChime();
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // --- 5. Interactive Sacred Altar Logic ---
+        let selectedAltarGoddessId = '';
+        let selectedOfferingId = '';
+
+        const altarBlessings = {
+            'isis': {
+                'incenso': { title: 'Bênção dos Mistérios', desc: 'As névoas purificadoras do incenso abrem sua mente para segredos antigos. Ísis te concede a centelha da intuição aguçada para discernir a verdade onde outros se perdem.' },
+                'lotus': { title: 'Sopro da Vida', desc: 'A flor de lótus abre suas pétalas para o novo. Ísis te abençoa com a ressurreição emocional, curando as feridas de mágoas passadas.' },
+                'agua': { title: 'Vaso Cósmico', desc: 'O vinho corre no templo sagrado. A deusa transforma sua devoção na purificação das energias, limpando de vez os caminhos da sua vida.' },
+                'ouro': { title: 'Soberania da Alma', desc: 'Ao oferecer ouro à Senhora dos Feitiços, você atrai abundância e poder de manifestação. Seus desejos materiais estão protegidos pela vontade cósmica.' }
+            },
+            'bastet': {
+                'incenso': { title: 'Escudo Noturno', desc: 'O incenso evoca os espíritos protetores que rondam no escuro. Bastet afasta do seu caminho todo espírito maligno e inveja.' },
+                'lotus': { title: 'Alegria do Lar', desc: 'O perfume de lótus alegra o coração de Bastet. Ela derrama luz sobre o seu ambiente doméstico, dissipando conflitos e estresse familiar.' },
+                'agua': { title: 'Êxtase Criativo', desc: 'Bastet ama o vinho e o sistro! Sua inspiração artística e carisma serão multiplicados por dez nos próximos dias.' },
+                'ouro': { title: 'Sorte Próspera', desc: 'O brilho dourado brilha nos olhos felinos. A deusa gata afasta cobras peçonhentas e atrai boa fortuna e golpes inesperados de sorte.' }
+            },
+            'sekhmet': {
+                'incenso': { title: 'Fogo Purificador', desc: 'O aroma do incenso desperta o fogo guerreiro em Sekhmet. Ela elimina todas as barreiras e injustiças que impedem sua vitória.' },
+                'lotus': { title: 'Alquimia da Ira', desc: 'Uma flor de lótus colocada sobre a força leonina transmuta sua raiva em pura sabedoria e cura interna profunda.' },
+                'agua': { title: 'Cerveja de Pacificação', desc: 'A oferenda de vinho acalma os instintos brutais da Leoa. Ela transforma agressão em paz e cura males físicos que estavam te enfraquecendo.' },
+                'ouro': { title: 'Aço dos Vencedores', desc: 'O ouro atiça o poder da rainha da guerra. Sekhmet concede a armadura espiritual que nenhum inimigo terrestre será capaz de perfurar.' }
+            },
+            'hathor': {
+                'incenso': { title: 'Perfume da Atração', desc: 'A fumaça perfumada invoca a presença do amor idealizado. Hathor realça sua beleza natural, tornando-o um farol magnético de afeto.' },
+                'lotus': { title: 'Coração Renovado', desc: 'O lótus azul, o maior adorno de Hathor, preenche sua alma de harmonia, ensinando a beleza da ternura interior e do autocuidado.' },
+                'agua': { title: 'Banquete dos Sentidos', desc: 'O néctar do vinho desperta em Hathor o prazer de viver. Ela abençoa você com momentos inesquecíveis de prazer e bem-estar geral.' },
+                'ouro': { title: 'Beleza Imperecível', desc: 'O ouro de Hathor brilha eternamente. Ela abençoa suas finanças e assegura que você encontre riqueza material sem perder sua essência amorosa.' }
+            },
+            'maat': {
+                'incenso': { title: 'Clareza da Alma', desc: 'As correntes de ar do incenso clareiam sua mente. Ma\'at traz justiça e julgamentos favoráveis a todas as decisões legais ou dilemas morais.' },
+                'lotus': { title: 'Equilíbrio Sutil', desc: 'O lótus simboliza o desabrochar da pureza absoluta. Seu peso no julgamento cósmico de amanhã será leve como uma pluma sagrada.' },
+                'agua': { title: 'Rio da Justiça', desc: 'Sua intenção flui como as águas do Nilo. Ma\'at alinha suas escolhas com o fluxo harmonioso das galáxias.' },
+                'ouro': { title: 'Verdade Prevalente', desc: 'O ouro oferecido à verdade simboliza caráter inabalável. Mentiras contadas contra você desabarão sob a luz radiante de sua justiça.' }
+            },
+            'nut': {
+                'incenso': { title: 'Pó de Estrelas', desc: 'A fumaça cruza os confins do céu estrelado de Nut. Ela conforta sua mente, lembrando que todos os problemas na Terra são passageiros no infinito.' },
+                'lotus': { title: 'Noite de Paz', desc: 'Nut derrama seu orvalho noturno sobre você. Durma em paz hoje, sob a proteção do manto estrelado do firmamento celestial.' },
+                'agua': { title: 'Nascimento de Ra', desc: 'Sua oferenda fortalece o ciclo de renascimento eterno. A deusa do céu garante que o amanhecer trará uma nova oportunidade de vencer a escuridão.' },
+                'ouro': { title: 'Infinito Abraço', desc: 'Nut derrama abundância celestial em sua jornada material, conectando sua riqueza mundana com o propósito universal e o além.' }
+            }
+        };
+
+        function selectAltarGoddess(goddessId) {
+            playChimeScale();
+            selectedAltarGoddessId = goddessId;
+            const buttons = document.querySelectorAll('.altar-goddess-btn');
+            buttons.forEach(btn => btn.classList.remove('border-egyptian-gold', 'bg-egyptian-gold/15', 'shadow-gold-glow'));
+            
+            document.getElementById(`btn-altar-${goddessId}`).classList.add('border-egyptian-gold', 'bg-egyptian-gold/15', 'shadow-gold-glow');
+        }
+
+        function selectOffering(offeringId) {
+            playChimeScale();
+            selectedOfferingId = offeringId;
+            const buttons = document.querySelectorAll('.offering-btn');
+            buttons.forEach(btn => btn.classList.remove('border-egyptian-gold', 'bg-egyptian-gold/15'));
+
+            document.getElementById(`btn-offering-${offeringId}`).classList.add('border-egyptian-gold', 'bg-egyptian-gold/15');
+        }
+
+        function performOffering() {
+            if (!selectedAltarGoddessId || !selectedOfferingId) {
+                // Warning note locally without using dangerous native popups (alert)
+                const containerDesc = document.getElementById('altar-desc');
+                containerDesc.innerHTML = `<span class="text-egyptian-ruby font-cinzel font-bold block mb-2">⚠ ERRO RITUALÍSTICO!</span> Selecione uma deusa e uma oferenda para prosseguir.`;
+                playDarkChime();
+                return;
+            }
+
+            // Play interactive audio synthesis effect
+            if (audioActive) {
+                const now = Tone.now();
+                metalSynth.triggerAttackRelease("C3", "4n", now);
+                chimeSynth.triggerAttackRelease("G5", "4n", now + 0.1);
+                chimeSynth.triggerAttackRelease("D6", "2n", now + 0.3);
+            }
+
+            const goddessName = goddesses.find(g => g.id === selectedAltarGoddessId).name;
+            const blessing = altarBlessings[selectedAltarGoddessId][selectedOfferingId];
+
+            const altarVisual = document.getElementById('altar-visual');
+            
+            // Temporary trigger animation flash
+            altarVisual.style.opacity = '0';
+            setTimeout(() => {
+                altarVisual.style.opacity = '1';
+                
+                // Change representation based on selected goddess
+                let glyphClass = 'fa-wand-sparkles';
+                if (selectedAltarGoddessId === 'bastet') glyphClass = 'fa-cat';
+                if (selectedAltarGoddessId === 'sekhmet') glyphClass = 'fa-fire';
+                if (selectedAltarGoddessId === 'hathor') glyphClass = 'fa-music';
+                if (selectedAltarGoddessId === 'maat') glyphClass = 'fa-scale-balanced';
+                if (selectedAltarGoddessId === 'nut') glyphClass = 'fa-moon';
+
+                document.getElementById('altar-glyph').className = `fa-solid ${glyphClass} text-3xl text-egyptian-lightGold`;
+                document.getElementById('altar-title').innerHTML = blessing.title;
+                document.getElementById('altar-desc').innerHTML = `
+                    <span class="block text-xs uppercase tracking-widest text-egyptian-gold mb-2 font-cinzel">Bênção Concedida por ${goddessName}</span>
+                    <span class="text-egyptian-sand leading-relaxed">${blessing.desc}</span>
+                `;
+            }, 300);
+        }
+
+        // --- 6. Mystic Personality Quiz System ---
+        const quizQuestions = [
+            {
+                text: "Em tempos de crise e perturbação externa, qual é o seu primeiro instinto?",
+                answers: [
+                    { text: "Estudar a situação silenciosamente, buscando sabedoria ou auxílio místico.", score: 'isis' },
+                    { text: "Confortar as pessoas ao meu redor e garantir a segurança do lar.", score: 'bastet' },
+                    { text: "Enfrentar o problema de frente com paixão e poder destruidor, doa a quem doer.", score: 'sekhmet' },
+                    { text: "Tentar mediar e equilibrar as partes, buscando verdade e justiça perfeita.", score: 'maat' }
+                ]
+            },
+            {
+                text: "Se você pudesse herdar um dom mágico antigo, qual você escolheria?",
+                answers: [
+                    { text: "O dom de reerguer o que foi destruído e dominar feitiços de cura infinita.", score: 'isis' },
+                    { text: "O dom de ser eternamente carismático(a), promovendo música e amor.", score: 'hathor' },
+                    { text: "O dom de afastar toda e qualquer negatividade ou perigo com sua simples presença.", score: 'bastet' },
+                    { text: "O dom de ter o corpo integrado às estrelas, vendo o futuro do alto do universo.", score: 'nut' }
+                ]
+            },
+            {
+                text: "O que mais te atrai nas complexidades da existência humana?",
+                answers: [
+                    { text: "A justiça social, a retidão moral e a busca pela verdade imparcial.", score: 'maat' },
+                    { text: "A arte, o deleite dos sentidos, a beleza física e espiritual das coisas.", score: 'hathor' },
+                    { text: "O poder bruto de cura que surge após as piores tormentas e dores.", score: 'sekhmet' },
+                    { text: "A mística estelar inexplicável e os mistérios desconhecidos da reencarnação.", score: 'nut' }
+                ]
+            },
+            {
+                text: "Como você prefere expressar sua energia interior em um grupo de amigos?",
+                answers: [
+                    { text: "Liderando com prudência silenciosa e conselhos dotados de alta maturidade.", score: 'isis' },
+                    { text: "Sendo o coração alegre da festa, incitando danças, risadas e descontração.", score: 'hathor' },
+                    { text: "Protegendo a ferro e fogo quem eu amo, combatendo ataques externos de frente.", score: 'sekhmet' },
+                    { text: "Ouvindo atentamente todos os lados com paciência, agindo como juiz sensato.", score: 'maat' }
+                ]
+            },
+            {
+                text: "Qual elemento natural melhor representa o fluxo eterno da sua força interna?",
+                answers: [
+                    { text: "O deserto silencioso iluminado pela Lua, repleto de força e mistérios ocultos.", score: 'nut' },
+                    { text: "O rio fecundo do Nilo que rega as terras, trazendo fartura, vida e maternidade.", score: 'isis' },
+                    { text: "O fogo solar dourado e escaldante que queima e purifica tudo à sua passagem.", score: 'sekhmet' },
+                    { text: "A brisa leve da tarde que traz sons alegres de música sagrada e paz ao lar.", score: 'bastet' }
+                ]
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let quizAnswersCollected = [];
+
+        function startQuiz() {
+            playChimeScale();
+            document.getElementById('quiz-start-screen').classList.add('hidden');
+            document.getElementById('quiz-question-screen').classList.remove('hidden');
+            currentQuestionIndex = 0;
+            quizAnswersCollected = [];
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const question = quizQuestions[currentQuestionIndex];
+            document.getElementById('question-progress').innerText = `Pergunta ${currentQuestionIndex + 1} de ${quizQuestions.length}`;
+            document.getElementById('question-bar').style.width = `${((currentQuestionIndex + 1) / quizQuestions.length) * 100}%`;
+            document.getElementById('question-text').innerText = question.text;
+
+            const container = document.getElementById('answers-container');
+            container.innerHTML = '';
+
+            question.answers.forEach((ans, idx) => {
+                container.innerHTML += `
+                    <button onclick="submitQuizAnswer('${ans.score}')" class="w-full text-left bg-egyptian-black border border-egyptian-gold/30 hover:border-egyptian-gold p-4 rounded-lg transition-all duration-300 font-lora text-sm hover:bg-egyptian-darkBlue/40 text-egyptian-sand/90 hover:text-white flex items-start gap-3">
+                        <span class="font-cinzel text-xs text-egyptian-gold mt-0.5 border border-egyptian-gold/30 rounded-full w-5 h-5 flex items-center justify-center">${String.fromCharCode(65 + idx)}</span>
+                        <span>${ans.text}</span>
+                    </button>
+                `;
+            });
+        }
+
+        function submitQuizAnswer(score) {
+            playChimeScale();
+            quizAnswersCollected.push(score);
+            currentQuestionIndex++;
+
+            if (currentQuestionIndex < quizQuestions.length) {
+                showQuestion();
+            } else {
+                calculateQuizResult();
+            }
+        }
+
+        function calculateQuizResult() {
+            // Find most frequent score
+            const frequency = {};
+            let maxScore = '';
+            let maxCount = 0;
+
+            quizAnswersCollected.forEach(score => {
+                frequency[score] = (frequency[score] || 0) + 1;
+                if (frequency[score] > maxCount) {
+                    maxCount = frequency[score];
+                    maxScore = score;
+                }
+            });
+
+            // Default fallback if a clean tie occurs
+            if (!maxScore) maxScore = 'isis';
+
+            const winner = goddesses.find(g => g.id === maxScore);
+
+            document.getElementById('quiz-question-screen').classList.add('hidden');
+            document.getElementById('quiz-result-screen').classList.remove('hidden');
+
+            document.getElementById('result-emoji').innerText = winner.emoji;
+            document.getElementById('result-name').innerText = winner.name.toUpperCase();
+            document.getElementById('result-desc').innerText = `Você possui uma alma sintonizada com a energia de ${winner.name}. ${winner.title}. ${winner.fullDesc.substring(0, 180)}... Além disso, seu símbolo é o(a) ${winner.symbol} e seu animal sagrado é o(a) ${winner.sacredAnimal}.`;
+        }
+
+        function restartQuiz() {
+            playDarkChime();
+            document.getElementById('quiz-result-screen').classList.add('hidden');
+            document.getElementById('quiz-start-screen').classList.remove('hidden');
+        }
+
+        function shareQuizResult() {
+            const deusaName = document.getElementById('result-name').innerText;
+            const textToCopy = `Minha guardiã espiritual egípcia é ${deusaName}! Descubra qual deusa guia sua jornada também em Pantheon Aegyptus.`;
+            
+            // Clipboard fallback as requested in the prompt
+            const textArea = document.createElement("textarea");
+            textArea.value = textToCopy;
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                const toast = document.getElementById('share-toast');
+                toast.classList.remove('opacity-0');
+                setTimeout(() => {
+                    toast.classList.add('opacity-0');
+                }, 3000);
+            } catch (err) {
+                // Fail silently or handle quietly
+            }
+            document.body.removeChild(textArea);
+            playChimeScale();
+        }
+
+        // --- 7. Interactive Cosmology Logic ---
+        const cosmoData = {
+            'nut': {
+                title: 'Nut (A Deusa do Céu)',
+                content: `
+                    <p>Nut é retratada arqueada sobre Geb (Terra). Ela é a deusa que engole o Sol todas as noites no oeste e o gera novamente pela manhã no leste.</p>
+                    <p class="border-l-2 border-egyptian-gold pl-4 italic">Seu corpo é adornado pelas maiores constelações que guiam as colheitas terrestres e as viagens no deserto.</p>
+                    <p>Ela personifica a proteção infinita, a regeneração espiritual e o teto celeste sob o qual toda a criação repousa sob a custódia da luz estelar.</p>
+                `
+            },
+            'shu': {
+                title: 'Shu (O Deus do Ar)',
+                content: `
+                    <p>Filho do primeiro criador Atum-Ra, Shu personifica o ar seco, a luz brilhante e a atmosfera invisível que separa o plano físico da abóbada estelar.</p>
+                    <p class="border-l-2 border-egyptian-gold pl-4 italic">Sem o sopro de Shu, a vida humana e o próprio equilíbrio de Ma'at deixariam de respirar.</p>
+                    <p>Sua maior tarefa cósmica é manter erguido o corpo de sua filha Nut, garantindo que as estrelas permaneçam à distância certa para que a Terra prospere de forma pacífica.</p>
+                `
+            },
+            'geb': {
+                title: 'Geb (O Deus da Terra)',
+                content: `
+                    <p>O deus deitado Geb representa a própria terra de onde as plantas crescem, as colheitas florescem e os corpos mortais descansam após o fim de sua travessia.</p>
+                    <p class="border-l-2 border-egyptian-gold pl-4 italic">O riso profundo de Geb é dito como a causa principal dos terremotos que abalam o Egito.</p>
+                    <p>Suas costas dão sustento às pirâmides e templos, gerando minerais preciosos e o solo fértil banhado pelas inundações periódicas do majestoso Nilo.</p>
+                `
+            }
+        };
+
+        function showCosmoDetail(elementId) {
+            playChimeScale();
+            const titleElement = document.getElementById('cosmo-title');
+            const contentElement = document.getElementById('cosmo-content');
+            
+            // Interactive visual highlights in SVG
+            const svgNut = document.getElementById('svg-nut');
+            const svgShu = document.getElementById('svg-shu');
+            const svgGeb = document.getElementById('svg-geb');
+
+            if (svgNut) svgNut.style.stroke = '#d4af37';
+            if (svgShu) svgShu.style.stroke = '#a12c2c';
+            if (svgGeb) svgGeb.style.stroke = '#dfcfb7';
+
+            if (elementId === 'nut' && svgNut) svgNut.style.stroke = '#ffffff';
+            if (elementId === 'shu' && svgShu) svgShu.style.stroke = '#ffffff';
+            if (elementId === 'geb' && svgGeb) svgGeb.style.stroke = '#ffffff';
+
+            const data = cosmoData[elementId];
+            titleElement.innerText = data.title;
+            contentElement.innerHTML = data.content;
+        }
+
+        // --- 8. Window Onload Trigger ---
+        window.onload = function() {
+            // Render list initially
+            displayGoddesses(goddesses);
+
+            // Setup cosmology interactive handlers directly
+            const svgNut = document.getElementById('svg-nut');
+            const svgShu = document.getElementById('svg-shu');
+            const svgGeb = document.getElementById('svg-geb');
+
+            if(svgNut) svgNut.addEventListener('click', () => showCosmoDetail('nut'));
+            if(svgShu) svgShu.addEventListener('click', () => showCosmoDetail('shu'));
+            if(svgGeb) svgGeb.addEventListener('click', () => showCosmoDetail('geb'));
+        }
+    </script>
+</body>
+</html>
